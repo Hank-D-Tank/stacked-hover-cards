@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perspective Animation</title>
+</head>
+
+<style>
+    body{
+        height: 100vh;
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;        
+        background: black;
+    }
+    .container{
+        display: flex;
+        gap: 10px;
+        perspective: 500px;
+        position: relative;
+        height: 600px;
+        width: 600px;
+        transition: 0.2s ease;
+        transform: scale(0.9);
+    }
+    .container img{
+        width: 400px;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+    .card{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        transition: 0.4s ease;
+        cursor: pointer;
+    }
+
+    .card-1{
+        z-index: 3;
+    }
+
+    .card-2{
+        transform: translate(-50%, -70%) scale(0.9);
+        z-index: 2;
+    }
+
+    .card-3{
+        transform: translate(-50%, -90%) scale(0.8);
+        z-index: 1;
+    }
+
+    .container:hover{
+        transform: scale(1);
+    }
+
+    .container:hover .card-1{
+        transform: translate(-80%, -50%) scale(1) rotateY(-40deg);
+    }
+
+    .container:hover .card-2{
+        transform: translate(-60%, -50%) scale(0.9) rotateY(-30deg);
+    }
+
+    .container:hover .card-3{
+        transform: translate(-40%, -50%) scale(0.8) rotateY(-20deg);
+    }
+
+    .card:hover{
+        margin-top: -50px;
+    }
+
+
+</style>
+
+<body>
+    
+    <div class="container">
+        <img class="card card-1" src="https://images.pexels.com/photos/30768831/pexels-photo-30768831.jpeg" alt="">
+        <img class="card card-2" src="https://images.pexels.com/photos/30629828/pexels-photo-30629828.jpeg" alt="">
+        <img class="card card-3" src="https://images.pexels.com/photos/31875562/pexels-photo-31875562.jpeg" alt="">
+    </div>
+
+</body>
+</html>
